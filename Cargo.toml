@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = [
+  "aoc",
+  "aoc/macros",
+]
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+strip = true
+
+[workspace.lints.rust]
+warnings = "deny"
+
+[workspace.lints.clippy]
+return_and_then = "deny"
+map_with_unused_argument_over_ranges = "deny"
+
+unwrap_used = "forbid"
+undocumented_unsafe_blocks = "forbid"
+
+string_lit_chars_any = "warn"
+precedence_bits = "warn"
