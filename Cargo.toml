@@ -3,7 +3,11 @@ resolver = "3"
 members = [
   "aoc",
   "aoc/macros",
+  "day*",
 ]
+
+[workspace.dependencies]
+aoc.path = "./aoc"
 
 [profile.release]
 codegen-units = 1
