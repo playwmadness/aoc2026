@@ -17,28 +17,18 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
     }
 
     let name = &func.sig.ident;
-    let call = quote_spanned! { name.span() => ::aoc::run(#name, &__data); };
+    let call = quote_spanned! { name.span() => ::aoc::run_cli(__cli, #name); };
 
     quote! {
         #func
 
         fn main() {
-            let __temp = ::std::env::args_os().nth(1);
-            let __path = __temp
-                .as_ref()
-                .map(::std::path::Path::new)
-                .unwrap_or(::std::path::Path::new(::core::concat!(
+            let __cli = {
+                const DEFAULT_INPUT: &str = ::core::concat!(
                     "inputs/",
-                    ::core::env!("CARGO_CRATE_NAME")
-                )));
-            let __data = match ::std::fs::read(__path) {
-                ::core::result::Result::Ok(bytes) => bytes,
-                ::core::result::Result::Err(err) => {
-                    ::std::eprintln!("cannot read {}: {}", __path.display(), err);
-                    ::std::process::exit(1);
-                }
+                    ::core::env!("CARGO_CRATE_NAME"));
+                ::aoc::Cli::parse_with_default_input(DEFAULT_INPUT)
             };
-
             #call
         }
     }
