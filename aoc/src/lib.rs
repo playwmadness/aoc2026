@@ -3,7 +3,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-pub use aoc_macros::solution;
+pub use aoc_macros::main;
 
 fn pretty_duration(d: Duration) -> (u32, &'static str) {
     match (

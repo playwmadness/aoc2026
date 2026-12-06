@@ -1,6 +1,6 @@
 type Res = u64;
 
-#[aoc::solution]
+#[aoc::main]
 fn solve(data: &[u8]) -> (Res, Res) {
     let btns = data
         .split(|x| b"[] \n".contains(x))

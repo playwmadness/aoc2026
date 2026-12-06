@@ -1,5 +1,5 @@
 #[cfg(not(feature = "rayon"))]
-#[aoc::solution]
+#[aoc::main]
 fn solve(data: &[u8]) -> (u64, u64) {
     let view = View::new(data);
 
@@ -44,7 +44,7 @@ fn solve(data: &[u8]) -> (u64, u64) {
 }
 
 #[cfg(feature = "rayon")]
-#[aoc::solution]
+#[aoc::main]
 fn solve(data: &[u8]) -> (u64, u64) {
     use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
     let _ = rayon::ThreadPoolBuilder::new()

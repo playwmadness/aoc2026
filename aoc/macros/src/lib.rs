@@ -4,7 +4,7 @@ use syn::{ItemFn, parse_macro_input};
 
 /// Makes a `Fn(&[u8]) -> (T1, T2)` function an entry point of the program.
 #[proc_macro_attribute]
-pub fn solution(attr: TokenStream, item: TokenStream) -> TokenStream {
+pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
     let func = parse_macro_input!(item as ItemFn);
 
     if !attr.is_empty() {

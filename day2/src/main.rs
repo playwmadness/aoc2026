@@ -1,6 +1,6 @@
 type Res = u32;
 
-#[aoc::solution]
+#[aoc::main]
 fn solve(data: &[u8]) -> (Res, Res) {
     let mut stats: [Res; _] = [0; 7];
 

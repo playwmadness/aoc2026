@@ -1,4 +1,4 @@
-#[aoc::solution]
+#[aoc::main]
 fn solve(data: &[u8]) -> (u32, u32) {
     let (chunks, last) = data.as_chunks::<4>();
     let data = chunks.iter().map(|x| {

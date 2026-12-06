@@ -1,4 +1,4 @@
-#[aoc::solution]
+#[aoc::main]
 fn solve(data: &[u8]) -> (u64, u64) {
     (p1::solve(data), p2::solve(data))
 }
